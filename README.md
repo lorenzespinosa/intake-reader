@@ -34,7 +34,7 @@ These are short, made-up messages. The score doesn't tell you how it would do on
 | [`index.html`](index.html), [`page.mjs`](page.mjs) | The page. The examples are saved results, and "Write your own" is live |
 | [`eval/`](eval) | The test messages, the scoring script and the results |
 
-The live service takes up to 300 messages a day and 5 a minute per visitor, which keeps it inside Cloudflare's free AI allowance. It doesn't save or log messages.
+The live service takes up to 300 messages a day and 5 a minute per visitor, which for ordinary messages uses about 28% of Cloudflare's free AI allowance. It doesn't save or log messages.
 
 ## Run it yourself
 
