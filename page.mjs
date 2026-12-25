@@ -99,7 +99,7 @@ async function readOwn(event) {
   $('go').textContent = 'Reading…';
   try {
     const response = await fetch(service, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message }), signal: AbortSignal.timeout(30_000),
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message }), signal: AbortSignal.timeout(55_000),
     });
     const result = await response.json();
     if (!response.ok) throw Object.assign(new Error(result.error), { shown: true });

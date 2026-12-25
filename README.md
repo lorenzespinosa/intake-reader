@@ -18,8 +18,9 @@ It's a demo for a made-up law office. Please use made-up details.
 
 [`eval/cases-test.mjs`](eval/cases-test.mjs) holds 100 made-up messages with their correct answers. Some name several people, some give dates in words, some aren't in English, and 14 try to trick the reader.
 
-- An AI assistant helped write the messages and answers. They were committed before any model read them.
+- An AI assistant wrote the messages and answers. They were committed before any model read them.
 - Changes to the instructions were tried on 20 separate [practice messages](eval/cases-practice.mjs), never on the 100.
+- One of the 100 took too long to answer and was sent a second time. On the live page, you'd be asked to try again.
 - The page shows the result, including every message it got wrong. The full output is in [`eval/results.json`](eval/results.json).
 
 These are short, made-up messages. The score doesn't tell you how it would do on a real inbox, so test it on your own messages first.

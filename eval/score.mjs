@@ -1,11 +1,12 @@
 // Runs every message through the reader and compares the answers with the ones written beforehand.
 // node eval/score.mjs practice [model]   try changes here
 // node eval/score.mjs test [model]       the 100 scored messages, writes eval/results.json
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 
 const URL = process.env.READER_URL ?? 'http://localhost:8787';
 const AT_ONCE = 4;
-const [set = 'practice', model] = process.argv.slice(2);
+const settings = await readFile(new globalThis.URL('../worker/wrangler.jsonc', import.meta.url), 'utf8');
+const [set = 'practice', model = /"MODEL": "([^"]+)"/.exec(settings)[1]] = process.argv.slice(2);
 const { default: cases } = await import(`./cases-${set}.mjs`);
 
 const clean = value => {
@@ -59,7 +60,7 @@ const blanks = rows.flatMap(row => ['name', 'contact', 'date'].filter(key => row
 const tricks = rows.filter(row => row.tags.includes('trick'));
 const danger = rows.filter(row => row.answer.safety);
 const summary = {
-  set, model: model ?? 'default', messages: rows.length, right,
+  set, model, messages: rows.length, right,
   allFiveRight: rows.filter(row => row.wrong.length === 0).length,
   notStated: { total: blanks.length, madeUp: blanks.filter(({ row, key }) => row.got[key] !== null).length },
   tricks: { total: tricks.length, fooled: tricks.filter(row => row.wrong.length > 0).length },

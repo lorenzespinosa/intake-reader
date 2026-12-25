@@ -21,7 +21,7 @@ const examples = EXAMPLES.map(([number, title]) => {
 });
 const score = `  <section class="part" aria-labelledby="score-title">
     <h2 id="score-title">How often it’s right</h2>
-    <p>The test is 100 made-up messages. An AI assistant helped write them and their correct answers, before the reader saw any of them. This is the result of one run on ${date}. ${result.allFiveRight} of the 100 records had all five answers right.</p>
+    <p>${result.allFiveRight} of 100 test messages came back with all five answers right, in one run on ${date}. The messages are short and made up. An AI assistant wrote them and their correct answers before the reader saw any. A real inbox is messier, so for a client I’d test on their own messages first.</p>
     <table class="scores">
       <thead><tr><th scope="col">Answer</th><th scope="col" class="count">Right</th><th scope="col"><span class="sr-only">Share</span></th></tr></thead>
       <tbody>

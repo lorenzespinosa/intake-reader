@@ -27,7 +27,7 @@ const localDate = timeZone => {
   catch { return new Date().toISOString().slice(0, 10); }
 };
 
-async function readMessage(env, model, message, received) {
+async function readOnce(env, model, message, received) {
   const reply = await withTimeout(env.AI.run(model, {
     messages: buildMessages(message, received),
     response_format: { type: 'json_schema', json_schema: { name: 'intake_record', schema: SCHEMA } },
@@ -36,6 +36,16 @@ async function readMessage(env, model, message, received) {
     temperature: 0,
   }));
   return { ...checkRecord(parseReply(reply), message, received), usage: reply?.usage };
+}
+
+// Now and then the AI returns an incomplete record. One more try fixes it.
+async function readMessage(...input) {
+  try { return await readOnce(...input); }
+  catch (error) {
+    if (error.message === 'Timed out') throw error;
+    console.warn('Trying again:', error.message);
+    return readOnce(...input);
+  }
 }
 
 export default {
