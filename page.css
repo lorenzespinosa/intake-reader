@@ -86,7 +86,6 @@
 .ask h2 { font: 700 clamp(1.5rem, 2.6vw, 2.125rem)/1.1 var(--display); letter-spacing: -.035em; max-width: 24ch; text-wrap: balance }
 .ask div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px }
 .ask .go { display: inline-flex; align-items: center; text-decoration: none }
-.ask a:not(.go) { color: var(--link); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .24em }
 
 @media (max-width: 52rem) {
   .desk { grid-template-columns: minmax(0, 1fr) }
