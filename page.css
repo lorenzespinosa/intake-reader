@@ -1,0 +1,104 @@
+/* Intake reader. Colours and typefaces come from the site's own tokens. */
+[hidden] { display: none !important }
+.coral main.reader { max-width: var(--range); margin-inline: auto; padding-inline: var(--g); font-size: 1.0625rem; line-height: 1.45 }
+.reader svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none }
+.reader :is(button, select, input, textarea) { font: inherit; color: inherit }
+.reader :is(button, summary) { cursor: pointer; touch-action: manipulation }
+.reader-intro { margin: clamp(24px, 5vh, 56px) 0 28px; max-width: 46rem }
+.reader-intro h1 { font: 700 clamp(2.5rem, 5vw, 4rem)/1 var(--display); letter-spacing: -.045em }
+.reader-intro p { margin-top: 14px; font-size: 1.1875rem; line-height: 1.4; color: var(--ink1); text-wrap: pretty }
+
+/* Pick a message */
+.picks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+.pick { min-height: 44px; padding: 8px 18px; background: var(--sheet); border: 1px solid var(--border); border-radius: 999px; font-weight: 600 }
+.pick:hover { border-color: var(--link); color: var(--link) }
+.pick[aria-pressed="true"] { background: var(--ink0); border-color: var(--ink0); color: var(--bg) }
+
+/* The message on the left, the record it becomes on the right */
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--sheet); border: 1px solid var(--border); border-radius: 20px; overflow: clip }
+.side { padding: clamp(20px, 3vw, 36px); min-width: 0 }
+.side + .side { border-inline-start: 1px solid var(--border) }
+.side h2 { font: 700 1.375rem/1.2 var(--display); letter-spacing: -.03em }
+.side .note { color: var(--ink1); font-size: .9375rem; margin-top: 4px }
+.message { margin-top: 20px; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); line-height: 2.3; white-space: pre-wrap; overflow-wrap: anywhere }
+.message mark { position: relative; background: var(--rose); color: inherit; border-radius: 4px; padding: 2px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; transition: background-color 120ms }
+.message mark::before { content: attr(data-label); position: absolute; left: 4px; top: -1.35em; font: 600 .75rem/1.2 var(--copy); letter-spacing: 0; color: var(--link); white-space: nowrap }
+.message mark.lit { background: #b42148; color: #fff }
+
+#own { margin-top: 20px }
+#own label { font-weight: 600 }
+#own textarea { display: block; width: 100%; min-height: 200px; margin: 8px 0; padding: 14px 16px; line-height: 1.45; background: var(--bg); border: 1px solid var(--color-faint); border-radius: 12px; resize: vertical }
+.own-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px }
+#length { color: var(--ink1); font-size: .875rem; font-variant-numeric: tabular-nums }
+.go { min-height: 48px; padding: 10px 26px; background: #b42148; border: none; border-radius: 999px; font-weight: 600 }
+.reader .go { color: #fff }
+.go:hover { background: #941437 }
+.go:disabled { opacity: .6; cursor: progress }
+
+.record { display: flex; flex-direction: column }
+.when { display: flex; gap: 14px; align-items: center; margin-top: 20px; padding: 14px 16px; background: var(--bg); border-radius: 12px }
+.when svg { width: 28px; height: 28px; color: var(--tone) }
+.when strong { display: block; font: 700 1.25rem/1.2 var(--display); letter-spacing: -.02em }
+.when span { color: var(--ink1); font-size: .9375rem }
+.when { --tone: var(--color-ok) }
+.when[data-level="today"] { --tone: var(--color-error) }
+.when[data-level="week"] { --tone: var(--color-warn) }
+.rows { margin-top: 12px }
+.row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: 4px 16px; padding: 8px 0; border-bottom: 1px solid var(--border) }
+.row label { color: var(--ink1); font-size: .9375rem }
+.row :is(input, select) { width: 100%; min-height: 44px; padding: 6px 10px; background: transparent; border: 1px solid transparent; border-radius: 8px; font-weight: 600 }
+.row :is(input, select):hover { border-color: var(--color-faint) }
+.row :is(input, select):focus { background: var(--bg); border-color: var(--link) }
+.row select { padding-inline: 6px }
+.row input::placeholder { color: var(--color-faint); font-weight: 400; opacity: 1 }
+.row input.empty { color: var(--color-faint); font-weight: 400 }
+.row p { grid-column: 2; padding-inline: 10px; color: var(--color-warn); font-size: .875rem }
+.finish { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px }
+.finish p { flex: 1 1 14rem; color: var(--ink1); font-size: .9375rem }
+.done .finish p { color: var(--color-ok); font-weight: 600 }
+.error { color: var(--color-error); font-weight: 600; margin-top: 12px }
+.waiting .rows, .waiting .when, .waiting .finish { opacity: .35 }
+
+/* Scorecard */
+.reader section.part { margin-top: clamp(48px, 7vw, 88px) }
+.part > h2 { font: 700 clamp(1.875rem, 3.4vw, 2.75rem)/1.05 var(--display); letter-spacing: -.04em }
+.part > p { margin-top: 12px; max-width: 44rem; color: var(--ink1); text-wrap: pretty }
+.scores { width: 100%; margin-top: 24px; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.scores :is(th, td) { padding: 14px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 400; vertical-align: middle }
+.scores thead th, .scores thead .count { font: 400 .875rem/1.2 var(--copy); color: var(--ink1); padding-block: 0 8px }
+.scores tbody th { font-weight: 600; width: 34% }
+.scores .count { width: 6.5rem; font: 700 1.375rem/1 var(--display); text-align: right; padding-inline-end: 24px; white-space: nowrap }
+.bar { display: block; height: 10px; border-radius: 5px; background: var(--border); overflow: hidden }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--mark0) }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 40px; margin-top: 28px }
+.facts strong { display: block; font: 700 1.25rem/1.25 var(--display); letter-spacing: -.02em }
+.facts span { color: var(--ink1); font-size: .9375rem }
+.misses { margin-top: 28px; border-block: 1px solid var(--border) }
+.misses summary { min-height: 52px; display: flex; align-items: center; font-weight: 600; color: var(--link) }
+.misses li { padding: 14px 0; border-top: 1px solid var(--border) }
+.misses ul { list-style: none; margin: 0; padding: 0 }
+.misses blockquote { margin: 0 0 4px }
+.misses li p { color: var(--ink1); font-size: .9375rem }
+.steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px }
+.steps strong { display: block; font: 700 1.25rem/1.25 var(--display); letter-spacing: -.02em; margin-bottom: 4px }
+.steps p { color: var(--ink1) }
+.ask { margin: clamp(48px, 7vw, 88px) 0; padding: clamp(24px, 4vw, 44px); background: var(--rose); border-radius: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px }
+.ask h2 { font: 700 clamp(1.5rem, 2.6vw, 2.125rem)/1.1 var(--display); letter-spacing: -.035em; max-width: 24ch; text-wrap: balance }
+.ask div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px }
+.ask .go { display: inline-flex; align-items: center; text-decoration: none }
+.ask a:not(.go) { color: var(--link); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .24em }
+
+@media (max-width: 52rem) {
+  .desk { grid-template-columns: minmax(0, 1fr) }
+  .side + .side { border-inline-start: none; border-top: 1px solid var(--border) }
+  .steps, .facts { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 34rem) {
+  .picks { display: grid; grid-template-columns: 1fr 1fr }
+  .pick { padding-inline: 10px; font-size: .9375rem }
+  .pick[data-own] { grid-column: 1 / -1 }
+  .row { grid-template-columns: 6rem minmax(0, 1fr); gap: 4px 8px }
+  .scores tbody th { width: 44% }
+  .scores .count { width: 4.5rem; padding-inline-end: 12px; font-size: 1.1875rem }
+}
+@media (prefers-reduced-motion: reduce) { .message mark { transition: none } }

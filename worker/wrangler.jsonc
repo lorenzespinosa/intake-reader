@@ -1,0 +1,16 @@
+{
+  "name": "intake-reader",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "DAILY_LIMIT", "class_name": "DailyLimit" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyLimit"] }],
+  "ratelimits": [{ "name": "PER_VISITOR", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    "SITE": "https://lorenzespinosa.com",
+    "MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "READINGS_PER_DAY": "300"
+  }
+}

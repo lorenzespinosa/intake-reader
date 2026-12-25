@@ -1,0 +1,14 @@
+{
+  "name": "intake-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns a messy inquiry into an intake record, with the words behind every answer.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev --config worker/wrangler.jsonc",
+    "score:practice": "node eval/score.mjs practice",
+    "score": "node eval/score.mjs test && node eval/publish.mjs",
+    "deploy": "wrangler deploy --config worker/wrangler.jsonc"
+  }
+}

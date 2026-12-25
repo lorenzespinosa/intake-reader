@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<title>Intake Reader | AI intake you can check, by Lorenz Espinosa</title>
+<meta name="description" content="Paste a messy inquiry and get a clear intake record, with every answer tied to the words it came from. Includes a public score on 100 test messages.">
+<link rel="canonical" href="https://lorenzespinosa.com/intake-reader/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" id="theme-color" content="#f6f7f8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Intake Reader">
+<meta property="og:description" content="A messy inquiry goes in. A clear record comes out, with the words behind every answer.">
+<meta property="og:url" content="https://lorenzespinosa.com/intake-reader/">
+<meta property="og:image" content="https://lorenzespinosa.com/intake-reader/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="reader-service" content="SERVICE_URL">
+<link rel="stylesheet" href="/styles/tokens.css"><link rel="stylesheet" href="/styles/typography.css"><link rel="stylesheet" href="/styles/main.css"><link rel="stylesheet" href="/coral.css">
+<link rel="stylesheet" href="page.css">
+<script type="module" src="/js/theme.js"></script><script type="module" src="/js/nav.js"></script><script type="module" src="page.mjs"></script>
+</head>
+<body class="coral">
+<a class="skip" href="#main">Skip to content</a><div id="progress" class="progress-x" aria-hidden="true"></div><nav id="nav" class="site-nav portfolio-home" aria-label="Main">
+  <div class="nav-in">
+    <a href="/" class="brand"><span class="dot" aria-hidden="true"></span>Lorenz Espinosa</a>
+    <div class="nav-links">
+      <a href="/projects/">Projects</a>
+      <a href="/#services">Services</a>
+      <a href="/#roi">Calculator</a>
+      <a href="/#about">About</a>      <a href="/blog/">Blog</a><a href="/#contact" class="btn btn-primary btn-sm nav-cta">Let’s talk</a>      <details class="mobile-nav">
+        <summary aria-label="Sections menu">Menu</summary>
+        <div class="mobile-nav-panel" role="group" aria-label="Site sections">
+          <a href="/projects/">Projects</a>
+          <a href="/#services">Services</a>
+          <a href="/#roi">Calculator</a>
+          <a href="/#about">About</a>
+          <a href="/#opensource">Open source</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/automation-assessment/">Assessment</a><a href="/#contact">Let’s talk</a>        </div>
+      </details>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle light/dark theme">
+        <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="wrap reader" id="main" tabindex="-1">
+  <header class="reader-intro">
+    <h1>Intake Reader<span class="pearl">.</span></h1>
+    <p>A messy inquiry goes in and a clear record comes out. Every answer shows the words it came from, and a person approves it before it’s saved.</p>
+  </header>
+  <p class="sr-only" id="announce" role="status"></p>
+  <noscript><p>Turn on JavaScript to try it. The score below works without it.</p></noscript>
+
+  <div class="picks" role="group" aria-label="Choose a message">
+<!-- picks -->
+<!-- /picks -->
+    <button class="pick" type="button" data-own aria-pressed="false">Write your own</button>
+  </div>
+  <div class="desk">
+    <section class="side" aria-labelledby="message-title">
+      <h2 id="message-title">The message</h2>
+      <p class="note" id="arrived"></p>
+      <form id="own" hidden>
+        <label for="text">What did they write?</label>
+        <textarea id="text" maxlength="1500" aria-describedby="own-note" placeholder="Hi, I got a letter saying I have to be in court on…"></textarea>
+        <p class="note" id="own-note">Your message goes to an AI model at Cloudflare to be read. This site doesn’t keep it.</p>
+        <div class="own-row"><span id="length">0 of 1500</span><button class="go" id="go" type="submit">Read it</button></div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </form>
+      <div class="message" id="message"></div>
+    </section>
+    <section class="side record" id="record" aria-labelledby="record-title">
+      <h2 id="record-title">The record</h2>
+      <p class="note">Filled in by AI. You can change any answer.</p>
+      <div class="when" id="when"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="when-icon" d=""/></svg><p><strong id="when-title"></strong><span id="when-reason"></span></p></div>
+      <div class="rows">
+          <div class="row"><label for="f-name">Name</label><input id="f-name" autocomplete="off" placeholder="Not stated"><p id="n-name" hidden>Left blank. The AI gave an answer that isn’t in the message.</p></div>
+          <div class="row"><label for="f-contact">Contact</label><input id="f-contact" autocomplete="off" placeholder="Not stated"><p id="n-contact" hidden>Left blank. The AI gave an answer that isn’t in the message.</p></div>
+          <div class="row"><label for="f-matter">About</label><select id="f-matter"><option value="traffic">Traffic</option><option value="criminal">Criminal charge</option><option value="family">Family</option><option value="injury">Injury</option><option value="housing">Housing</option><option value="work">Work</option><option value="estate">Wills and estates</option><option value="other">Something else</option></select></div>
+          <div class="row"><label for="f-date">Next date</label><input id="f-date" type="date"><p id="n-date" hidden>Left blank. The AI gave an answer that isn’t in the message.</p></div>
+          <div class="row"><label for="f-safety">Jail or danger</label><select id="f-safety"><option value="no">Not mentioned</option><option value="yes">Yes, right now</option></select></div>
+      </div>
+      <div class="finish"><button class="go" id="approve" type="button">Approve</button><p id="finish-note"></p></div>
+    </section>
+  </div>
+
+<!-- score -->
+<!-- /score -->
+
+  <section class="part" aria-labelledby="how-title">
+    <h2 id="how-title">What keeps it honest</h2>
+    <ol class="steps">
+      <li><strong>It has to show the words</strong><p>A name, number or date that can’t be found in the message is left blank, not guessed.</p></li>
+      <li><strong>The message can’t give it orders</strong><p>Whatever someone types, the reader can only fill in these five answers. It can’t send, save or approve anything.</p></li>
+      <li><strong>A fixed rule sets the order</strong><p>AI finds the date. Plain code counts the days and decides who gets called first.</p></li>
+      <li><strong>A person has the last word</strong><p>Staff can correct any answer, and nothing is saved until they approve it.</p></li>
+    </ol>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-title">
+    <h2 id="ask-title">Want this reading your own inbox?</h2>
+    <div><a class="go" href="/#contact">Let’s talk</a><a href="https://github.com/lorenzespinosa/intake-reader">See the code</a></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-in site-index">
+    <p class="foot-who">© 2026 Lorenz Leslie Espinosa<span>AI Automation Engineer</span></p>
+    <div class="foot-group">
+      <strong>Projects</strong>
+      <ul class="foot-links">
+        <li><a href="/projects/">All projects</a></li>
+        <li><a href="/missed-call-rescue/">Missed Call Rescue</a></li>
+        <li><a href="/shift-desk/">Shift Desk</a></li>
+        <li><a href="/intake-reader/">Intake Reader</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Services</strong>
+      <ul class="foot-links">
+        <li><a href="/law-firm-automation/">Law firm automation</a></li>
+        <li><a href="/n8n-consultant/">n8n consulting</a></li>
+        <li><a href="/small-business-ai-consultant/">Small business AI</a></li>
+        <li><a href="/clio-integrations/">Clio integrations</a></li>
+      </ul>
+    </div>
+    <div class="foot-group">
+      <strong>Resources</strong>
+      <ul class="foot-links">
+        <li><a href="/automation-assessment/">Automation assessment</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/Lorenz-Espinosa-CV.pdf">CV (PDF)</a></li>
+      </ul>
+    </div>
+    <div class="foot-group foot-contact">
+      <strong>Connect</strong>
+      <ul class="foot-links">
+        <li><a href="mailto:renzespinosa13@gmail.com?subject=Systems%20and%20automation%20inquiry&body=Hi%20Lorenz%2C%0A%0AThe%20process%20I%27d%20like%20to%20improve%3A%0ASystems%2Ftools%20involved%3A%0ATimeline%3A%0A%0APlease%20keep%20this%20initial%20message%20general%20and%20leave%20out%20client%20names%2C%20matter%20details%2C%20or%20confidential%20information.%0A">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/lorenz-leslie-espinosa/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/lorenzespinosa" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <p class="cta-micro">Start with a general, non-confidential description</p>
+    </div>
+  </div>
+</footer>
+<!-- examples -->
+<!-- /examples -->
+</body>
+</html>
